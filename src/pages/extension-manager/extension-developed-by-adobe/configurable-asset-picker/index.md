@@ -297,6 +297,7 @@ This is a sample content advisor configuration file that allows filtering assets
     "alwaysUseDMDelivery": true,
     "vanityPath": "adobe",
     "useVanityId": false,
+
     "assetDomainMapping": {
     	  "delivery-pxxxxxx-eyyyyyy.adobeaemcloud.com":"mediapreprod.store.testdomain.com",
         "delivery-pxxxxxx-eyyyyyy.adobeaemcloud.com": "media.store.testdomain.com",

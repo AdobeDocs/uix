@@ -176,6 +176,12 @@ This is a sample content advisor configuration file that allows filtering assets
 - `assetDomainMapping`: It allows mapping between repo name and its corresponding custom assets delivery domain.
 - `vanityPath`: Replaces the default `/adobe` path segment in the generated delivery URL (`https://{repoId}/{vanityPath}/assets/{assetId}`). Defaults to `"adobe"` when unset — existing configurations without this key see no change in behavior. Set it to a custom string to match a vanity path configured on your delivery domain, or to an empty string (`""`) to omit the segment entirely. Leading/trailing slashes are stripped automatically.
 - `alwaysUseDMDelivery`: If this configuration is set to true, the Delivery URL will be returned even when the Author repository is selected, provided that a corresponding Delivery repository is enabled for that Author repository.
+- `useVanityId`: If set to `true`, the generated Dynamic Media with OpenAPI delivery URL uses the asset's vanity ID (`urn:avid:aem:<vanity-id>`) instead of the asset ID (`urn:aaid:aem:<uuid>`), e.g. `https://{repoId}/{vanityPath}/assets/urn:avid:aem:<vanity-id>/as/<name>.<ext>`. Defaults to `false` when unset — existing configurations without this key see no change in behavior. Assets without a vanity ID fall back to the asset ID. Can be combined with `vanityPath` and `assetDomainMapping`.
+
+> :information_source: **Note on `useVanityId`:**
+> - Vanity URLs must be configured on the AEM Assets environment, including the `ASSET_DELIVERY_VANITY_ID` Cloud Manager environment variable and a vanity ID set on the assets. See [Vanity URLs](https://experienceleague.adobe.com/en/docs/experience-manager-cloud-service/content/assets/dynamicmedia/dynamic-media-open-apis/vanity-urls).
+> - It applies to **delivery** tier asset selection only. Selections from an author repository (including with `alwaysUseDMDelivery`) use the asset ID.
+> - If your project uses [`aem-assets-plugin`](https://github.com/adobe-rnd/aem-assets-plugin), use a version that recognizes `urn:avid:aem:` URLs.
 
 
 ```
@@ -290,6 +296,7 @@ This is a sample content advisor configuration file that allows filtering assets
     },
     "alwaysUseDMDelivery": true,
     "vanityPath": "adobe",
+    "useVanityId": false,
     "assetDomainMapping": {
     	  "delivery-pxxxxxx-eyyyyyy.adobeaemcloud.com":"mediapreprod.store.testdomain.com",
         "delivery-pxxxxxx-eyyyyyy.adobeaemcloud.com": "media.store.testdomain.com",
